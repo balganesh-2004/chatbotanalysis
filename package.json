@@ -1,0 +1,26 @@
+{
+    "name": "chatbot-analysis",
+    "version": "1.0.0",
+    "description": "Analyze user queries, chatbot responses, and logs using MongoDB NoSQL for performance improvements.",
+    "main": "server.js",
+    "type": "module",
+    "scripts": {
+        "dev": "node server.js",
+        "start": "NODE_ENV=production node server.js",
+        "seed": "node src/seed.js",
+        "lint": "echo \"Add ESLint if needed\"",
+        "backfill": "node scripts/backfillSignatures.js"
+    },
+    "dependencies": {
+        "cors": "2.8.5",
+        "dotenv": "16.4.5",
+        "express": "^4.21.2",
+        "git": "^0.1.5",
+        "helmet": "7.1.0",
+        "mongoose": "^8.19.3",
+        "morgan": "^1.10.1",
+        "natural": "^8.1.0",
+        "uuid": "9.0.1",
+        "wink-nlp-utils": "2.1.0"
+    }
+}

@@ -1,0 +1,28 @@
+/* neutralize dark theme back to light */
+:root {
+    --bg: #ffffff;
+    --panel: #ffffff;
+    --primary: #7c3aed;   /* keep purple accent if you want */
+    --text: #111111;
+    --muted: #555555;
+    --border: #e5e7eb;
+    --chip: #f3f4f6;
+  }
+  
+  html, body {
+    background: var(--bg);
+    color: var(--text);
+  }
+  
+  .panel, .card, input, textarea, select {
+    background: var(--panel);
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+  
+  .btn, button, .btn-primary {
+    background: var(--primary);
+    color: #ffffff;
+    border: 1px solid var(--border);
+  }
+  

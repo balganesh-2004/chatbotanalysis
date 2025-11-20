@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Chatbot Analysis Dashboard</title>
+
+  <!-- Light styles -->
+  <link rel="stylesheet" href="/css/light.css" />
+
+  <style>
+    /* Minimal fallback if /css/light.css missing */
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; background:#f8fafc; color:#0f172a; margin:0 }
+    .container { max-width:1100px; margin:24px auto; padding:0 16px }
+    .panel,.card{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:16px;margin:12px 0}
+    .field{margin-bottom:12px}
+    .field label{display:block;font-size:14px;color:#475569;margin-bottom:6px}
+    input,textarea,select{width:100%;background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px}
+    textarea{resize:vertical}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+    .btn-primary{background:#2563eb;color:#fff;border:1px solid #2563eb;border-radius:8px;padding:10px 14px;cursor:pointer}
+    .badge{display:inline-block;background:#eef2ff;color:#3730a3;border:1px solid #c7d2fe;padding:2px 8px;border-radius:12px;font-size:12px;margin-right:6px}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Chatbot Analysis Dashboard</h1>
+
+    <!-- Add Conversation Log -->
+    <section class="panel">
+      <h3>Add Conversation Log</h3>
+      <form id="logForm">
+        <div class="field">
+          <label for="userQuery">User query</label>
+          <textarea id="userQuery" rows="2" placeholder="Type the user's message"></textarea>
+        </div>
+
+        <div class="field">
+          <label for="botResponse">Bot response</label>
+          <textarea id="botResponse" rows="2" placeholder="Type the bot's response"></textarea>
+        </div>
+
+        <div class="field">
+          <label for="intent">Intent (optional)</label>
+          <input id="intent" type="text" placeholder="e.g., payment_issue" />
+        </div>
+
+        <div class="field">
+          <label for="tags">Tags comma-separated</label>
+          <input id="tags" type="text" placeholder="upi, error" />
+        </div>
+
+        <div class="field">
+          <label for="latencyMs">Latency ms</label>
+          <input id="latencyMs" type="number" placeholder="0" />
+        </div>
+
+        <div class="field">
+          <label for="rating">Rating 1-5</label>
+          <input id="rating" type="number" min="1" max="5" placeholder="3" />
+        </div>
+
+        <div class="grid">
+          <div class="field">
+            <label for="language">Language</label>
+            <input id="language" type="text" placeholder="en" />
+          </div>
+          <div class="field">
+            <label for="sessionId">Session ID</label>
+            <input id="sessionId" type="text" placeholder="optional" />
+          </div>
+          <div class="field">
+            <label for="userId">User ID</label>
+            <input id="userId" type="text" placeholder="optional" />
+          </div>
+        </div>
+
+        <!-- Important: type="button" avoids form navigation -->
+        <button id="saveBtn" type="button" class="btn-primary">Save</button>
+      </form>
+    </section>
+
+    <!-- Search -->
+    <section class="panel">
+      <h3>Search Logs</h3>
+      <div class="field">
+        <label for="searchText">Search text</label>
+        <input id="searchText" type="text" placeholder="refund, UPI, etc." />
+      </div>
+      <button id="searchBtn" class="btn-primary">Search</button>
+      <div id="searchResults" style="margin-top:12px;"></div>
+    </section>
+
+    <!-- Similar Issues -->
+    <section class="panel">
+      <h3>Find Similar Issues</h3>
+      <div class="field">
+        <label for="similarText">Text to match</label>
+        <input id="similarText" type="text" placeholder="My payment failed using UPI" />
+      </div>
+      <button id="similarBtn" class="btn-primary">Find Similar</button>
+      <div id="similarResults" style="margin-top:12px;"></div>
+    </section>
+  </div>
+
+  <!-- App logic -->
+  <script src="/app.js"></script>
+</body>
+</html>
